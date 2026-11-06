@@ -13,7 +13,7 @@ log = logging.getLogger("metadata_registry")
 
 SCHEMA = "metadata_manager"  # overrides DB_SCHEMA from .env for this program only
 # metadata_manager.source columns a metadata["source"] dict may set (fixed list, so safe to put in the SQL text)
-SOURCE_COLUMNS = ("source", "source_id", "contributor", "type", "path", "file_type",
+SOURCE_COLUMNS = ("source", "resource_id", "contributor", "type", "path", "file_type",
                   "time_period_begin", "time_period_end")
 
 
