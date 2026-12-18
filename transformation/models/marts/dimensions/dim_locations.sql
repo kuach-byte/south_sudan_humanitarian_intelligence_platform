@@ -8,9 +8,8 @@ with admin2 as (
         upper(adm0_pcode) as adm0_pcode,
         area_sqkm,
         center_lat,
-        center_lon,
-        geometry
-    from {{ ref('stg_ssd_admin2') }}
+        center_lon
+    from {{ ref('stg_common_ssd_admin2') }}
 ),
 
 points as (
@@ -18,7 +17,7 @@ points as (
         upper(adm2_pcode) as adm2_pcode,
         x_coord,
         y_coord
-    from {{ ref('stg_ssd_adminpoints') }}
+    from {{ ref('stg_common_ssd_adminpoints') }}
     where admin_level = 2
 )
 
@@ -33,7 +32,6 @@ select
     a.center_lat,
     a.center_lon,
     p.x_coord,
-    p.y_coord,
-    a.geometry
+    p.y_coord
 from admin2 a
 left join points p on p.adm2_pcode = a.adm2_pcode

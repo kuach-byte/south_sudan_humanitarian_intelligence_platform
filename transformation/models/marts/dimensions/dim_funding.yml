@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: dim_funding
+    description: One row per funding type. IDs are sequential from 1 by alphabetical funding type name. Requirement funding is excluded because its columns do not align with the other funding types.
+    columns:
+      - name: funding_type_id
+        data_tests: [unique, not_null]
+      - name: funding_name
+        data_tests: [unique, not_null]

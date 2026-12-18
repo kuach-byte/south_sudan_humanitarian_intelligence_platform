@@ -2,8 +2,8 @@ version: 2
 models:
   - name: dim_locations
     description: >
-      One row per ADM2 location (South Sudan). Boundary attributes and geometry from stg_ssd_admin2;
-      x_coord / y_coord from the ADM2-level point in stg_ssd_adminpoints.
+      One row per ADM2 location (South Sudan). Boundary attributes and geometry from stg_common_ssd_admin2;
+      x_coord / y_coord from the ADM2-level point in stg_dcommon_ssd_adminpoints.
     columns:
       - name: adm2_pcode
         data_tests: [unique, not_null]
@@ -27,5 +27,4 @@ models:
         data_tests: [not_null]
       - name: y_coord
         data_tests: [not_null]
-      - name: geometry
-        data_tests: [not_null]
+      
