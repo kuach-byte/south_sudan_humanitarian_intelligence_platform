@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: fact_jiaf
+    description: >
+      Joint Intersectoral Analysis Framework (JIAF) humanitarian needs
+      estimates per Admin Level 2 area and population group, combining
+      2025 and 2026 reporting years through UNION ALL. Includes sector-specific
+      People in Need (PiN), final overall PiN, and population group
+      classifications.
+
+    columns:
+      - name: adm2_pcode
+        description: Admin Level 2 place code, upper-cased.
+        tests:
+          - not_null
+
+      - name: population_group
+        description: >
+          Population group associated with the JIAF needs estimate,
+          such as IDPs, host communities, returnees, or refugees.
+        tests:
+          - not_null
+
+      - name: pin_cccm
+        description: People in Need, Camp Coordination and Camp Management sector.
+
+      - name: pin_education
+        description: People in Need, Education sector.
+
+      - name: pin_nutrition
+        description: People in Need, Nutrition sector.
+
+      - name: pin_food_security
+        description: People in Need, Food Security sector.
+
+      - name: pin_health
+        description: People in Need, Health sector.
+
+      - name: pin_overarching_protection
+        description: People in Need, Overarching Protection sector.
+
+      - name: pin_shelter
+        description: People in Need, Shelter sector.
+
+      - name: pin_wash
+        description: People in Need, Water, Sanitation and Hygiene sector.
+
+      - name: final_pin
+        description: Final overall People in Need estimate for the area and population group.
+
+      - name: year
+        description: Reporting year of the record (2025 or 2026).
+        tests:
+          - not_null
+          - accepted_values:
+              values: [2025, 2026]
+              quote: false

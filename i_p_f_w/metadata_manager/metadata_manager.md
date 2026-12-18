@@ -35,7 +35,7 @@ The single structure passed from parser to registry (built by `Prevalidationjob.
 ```python
 {
   "dataset": {"name": str, "registered_at": datetime},   # name = data file stem
-  "source":  {"source", "resource_id", "contributor", "type", "path",
+  "source":  {"source", "source_id", "contributor", "type", "path",
               "file_type", "time_period_begin", "time_period_end"},
   "target":  {"database", "schema", "table"},
 }
@@ -48,7 +48,7 @@ The single structure passed from parser to registry (built by `Prevalidationjob.
 | Table | Key columns | Cardinality |
 |---|---|---|
 | `dataset` | `id`, `name` (UNIQUE), `registered_at` | one row per dataset |
-| `source` | `dataset_id` (UNIQUE, FK), `source`, `resource_id`, `contributor`, `type`, `path`, `file_type`, `time_period_begin`, `time_period_end` | one per dataset |
+| `source` | `dataset_id` (UNIQUE, FK), `source`, `source_id`, `contributor`, `type`, `path`, `file_type`, `time_period_begin`, `time_period_end` | one per dataset |
 | `target` | `dataset_id` (UNIQUE, FK), `database`, `schema`, `"table"` | one per dataset |
 
 Both FKs are `ON UPDATE CASCADE ON DELETE CASCADE`.
@@ -63,7 +63,7 @@ A sidecar shares the data file's folder and stem (`jiaf_south_sudan_2025.csv` + 
 
 ```yaml
 source: "Humanitarian partners"
-source_id: "----"
+source_id: "bfdf0ecb-0ee1-4813-bfa2-0cf3b5b8f9c5"
 contributor: "OCHA South Sudan"
 time_period_begin: 01/01/2025     # DD/MM/YYYY
 time_period_end: 31/12/2025
@@ -75,7 +75,7 @@ time_period_end: 31/12/2025
 
 | Field | Rule |
 |---|---|
-| `source`, `resource_id`, `contributor` | Non-empty string (stripped). Unquoted numbers fail, so quote them. |
+| `source`, `source_id`, `contributor` | Non-empty string (stripped). Unquoted numbers fail, so quote them. |
 | `time_period_begin`, `time_period_end` | `DD/MM/YYYY` string, or a native YAML date/datetime (so unquoted `2025-01-01` also works; a *quoted* ISO string does not). Naive values are set to UTC; timezone-aware datetimes are kept as is. |
 | Cross-field | `time_period_begin` must not be later than `time_period_end`. |
 

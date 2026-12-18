@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS metadata_manager.source (
         ON UPDATE CASCADE
         ON DELETE CASCADE,
     source      TEXT,
-    resource_id   TEXT,
+    source_id   TEXT,
     contributor TEXT,
     type       TEXT,
     path       TEXT,

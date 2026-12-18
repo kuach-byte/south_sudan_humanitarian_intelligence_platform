@@ -1,0 +1,41 @@
+
+version: 2
+
+models:
+  - name: dim_county_population
+    description: >
+      County-level population dimension for South Sudan, containing population
+      estimates for 2025 and 2026. The model reads standardized county population
+      data from the common staging layer and removes duplicate records to retain
+      one record per county and year.
+
+    columns:
+      - name: admin2_name
+        description: >
+          Name of the administrative level 2 area (county) in South Sudan.
+        tests:
+          - not_null
+
+      - name: admin2_pcode
+        description: >
+          Unique administrative P-code identifying the county.
+        tests:
+          - not_null
+
+      - name: population
+        description: >
+          Estimated population of the county for the corresponding year.
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+
+      - name: year
+        description: >
+          Reference year of the population estimate (2025 or 2026).
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2025, 2026]

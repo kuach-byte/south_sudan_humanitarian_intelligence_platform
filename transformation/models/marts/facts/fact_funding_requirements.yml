@@ -1,0 +1,22 @@
+version: 2
+models:
+  - name: fact_funding_requirements
+    description: >
+      One row per country, requirement name and year from FTS requirements and funding.
+      Not joined to fact_funding, to avoid multiplying rows.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [country_code, requirement_name, requirement_year]
+    columns:
+      - name: country_code
+        data_tests: [not_null]
+      - name: plan_id
+        description: Source plan id; may be NULL for funding not tied to a plan.
+      - name: requirement_name
+        data_tests: [not_null]
+      - name: requirement_year
+        data_tests: [not_null]
+      - name: funding_required_usd
+        description: Source column requirements. NULL where none is stated.
+      - name: funding_received_usd
+        description: Source column funding.

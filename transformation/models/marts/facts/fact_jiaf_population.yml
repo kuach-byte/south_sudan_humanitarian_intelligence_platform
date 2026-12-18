@@ -1,26 +1,24 @@
 version: 2
+
 models:
   - name: fact_jiaf_population
     description: >
-      Overall JIAF measures by reporting year, ADM2 location and population group (int_jiaf_2025 and
-      int_jiaf_2026 combined with UNION ALL). Sector PiN values are in fact_jiaf_sector. The 2025 source has
-      no severity, so severity is NULL for 2025. affected_population_projection comes from affected_population
-      in 2025. NULL measures stay NULL.
-    data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns: [year, adm2_pcode, population_id]
+      JIAF affected population per admin level 2 area and population group,
+      combining the 2025 and 2026 reporting years (int_jiaf_2025 and
+      int_jiaf_2026 via UNION ALL).
     columns:
-      - name: year
-        data_tests:
-          - not_null
-          - accepted_values: {values: [2025, 2026], quote: false}
       - name: adm2_pcode
-        data_tests:
+        description: Admin level 2 place code, upper-cased.
+        tests:
           - not_null
-          - relationships: {to: ref('dim_locations'), field: adm2_pcode, config: {severity: warn}}
-      - name: population_id
-        data_tests:
+      - name: affected_population
+        description: Affected population figure for the area and population group.
+      - name: population_group
+        description: Population group, standardized with the standardize_population_group macro.
+      - name: year
+        description: Reporting year of the record (2025 or 2026), taken from the source intermediate model.
+        tests:
           - not_null
-          - relationships: {to: ref('dim_population'), field: population_id}
-      - name: affected_population_projection
-      - name: final_pin
+          - accepted_values:
+              values: [2025, 2026]
+              quote: false

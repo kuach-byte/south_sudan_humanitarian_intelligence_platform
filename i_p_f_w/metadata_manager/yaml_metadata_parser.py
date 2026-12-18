@@ -26,8 +26,8 @@ import yaml
 log = logging.getLogger(__name__)
 
 YAML_SUFFIXES = (".yml", ".yaml")
-REQUIRED_FIELDS = ("source", "resource_id", "contributor", "time_period_begin", "time_period_end")
-TEXT_FIELDS = ("source", "resource_id", "contributor")
+REQUIRED_FIELDS = ("source", "source_id", "contributor", "time_period_begin", "time_period_end")
+TEXT_FIELDS = ("source", "source_id", "contributor")
 DATE_FIELDS = ("time_period_begin", "time_period_end")
 DATE_FORMAT = "%d/%m/%Y"
 

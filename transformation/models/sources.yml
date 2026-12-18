@@ -2,27 +2,30 @@ version: 2
 
 sources:
   - name: humanitarian_db
-    description: "Raw humanitarian and administrative boundary data ingested into PostgreSQL."
     schema: raw_data
-
     tables:
-      - name: ssd_admin2
-        description: "South Sudan administrative level 2 boundaries."
-
-      - name: ssd_adminpoints
-        description: "Administrative point features for South Sudan."
-
-      - name: ssd_adminlines
-        description: "Administrative boundary line features for South Sudan."
-
-      - name: ssd_admin1
-        description: "South Sudan administrative level 1 boundaries."
-
       - name: jiaf_south_sudan_2026
-        description: "Joint Intersectoral Analysis Framework data for South Sudan, 2026."
-
       - name: jiaf_south_sudan_2025
-        description: "Joint Intersectoral Analysis Framework data for South Sudan, 2025."
-
       - name: ssd_admin3
-        description: "South Sudan administrative level 3 boundaries."
+      - name: ssd_admin2
+      - name: ssd_admin1
+      - name: ssd_adminpoints
+      - name: ssd_adminlines
+      - name: fts_incoming_funding
+      - name: fts_internal_funding
+      - name: fts_outgoing_funding
+      - name: fts_requirements_funding
+      - name: south_sudan_county_population_2025_2026
+      - name: ssd_surveys_Wave_6
+      - name: ssd_surveys_Wave_7
+      - name: ssd_surveys_longitudinal_wave_1_7
+      - name: political_coalitions
+      - name: coalition_members
+
+  - name: profiling
+    schema: data_profiling
+    tables:
+      - name: column_profile
+      - name: profile_issue
+      - name: profile_run
+      - name: spatial_profile

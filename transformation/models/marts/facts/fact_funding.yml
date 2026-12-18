@@ -1,0 +1,35 @@
+version: 2
+models:
+  - name: fact_funding
+    description: >
+      One row per source record per funding type, from the FTS incoming, outgoing and internal
+      sources (UNION ALL, no deduplication). The same money can appear in more than one type,
+      and statuses (e.g. pledge, commitment, paid) are not equivalent, so filter by
+      funding_type_id and status before summing amount_usd.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [funding_type_id, source_record_id]
+    columns:
+      - name: funding_type_id
+        data_tests:
+          - not_null
+          - relationships: {to: ref('dim_funding'), field: funding_type_id}
+      - name: source_record_id
+        description: FTS record id as supplied by the source.
+        data_tests: [not_null]
+      - name: source_relation
+        data_tests: [not_null]
+      - name: amount_usd
+        description: Amount in USD. NULL means unknown and is not replaced with zero.
+      - name: original_amount
+        description: Incoming source only.
+      - name: original_currency
+        description: Incoming source only.
+      - name: exchange_rate
+        description: Incoming source only.
+      - name: budget_year
+        description: Kept as text in case a record lists more than one year.
+      - name: src_locations
+        description: Outgoing and internal sources only.
+      - name: dest_plan_id
+        description: Incoming and internal sources only.

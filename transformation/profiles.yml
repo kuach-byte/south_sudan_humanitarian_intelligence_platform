@@ -1,0 +1,14 @@
+south_sudan_humanitarian_intelligence_platform:
+  target: dev
+
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      user: postgres
+      password: "{{ env_var('DB_PASSWORD') }}"
+      port: 5432
+      dbname: humanitarian_db
+      schema: staging
+      threads: 4
+      keepalives_idle: 0
